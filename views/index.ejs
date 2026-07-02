@@ -21,24 +21,34 @@
             required>
 
         <button type="submit">
-            Add
+            Add Task
         </button>
 
     </form>
 
+    <hr>
+
+    <h2>Your Tasks</h2>
+
     <div class="task-list">
 
-        <% if(tasks.length===0){ %>
+        <% if(tasks.length === 0){ %>
 
-            <p>No Tasks Yet</p>
+            <p>No Tasks Yet 🚀</p>
 
         <% } %>
 
-        <% tasks.forEach(task=>{ %>
+        <% tasks.forEach((task,index)=>{ %>
 
             <div class="task">
 
-                📌 <%= task %>
+                <span>📌 <%= task %></span>
+
+                <form action="/delete-task/<%= index %>" method="POST">
+                    <button class="delete-btn">
+                        Delete
+                    </button>
+                </form>
 
             </div>
 

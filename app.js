@@ -1,25 +1,30 @@
+require("dotenv").config();
+
 const express = require("express");
 const path = require("path");
+const morgan = require("morgan");
 
 const app = express();
-const PORT = 5000;
+
+// Port
+const PORT = process.env.PORT || 5000;
 
 // Temporary Task Storage
 let tasks = [];
 
-// Middleware
+// ================= Middleware =================
 app.use(express.urlencoded({ extended: true }));
+app.use(morgan("dev"));
 
-// View Engine
 app.set("view engine", "ejs");
-
-// Static Files
 app.use(express.static(path.join(__dirname, "public")));
 
-// Home Route
+// ================= Routes =================
+
+// Home Page
 app.get("/", (req, res) => {
     res.render("index", {
-        tasks: tasks
+        tasks
     });
 });
 
@@ -35,15 +40,30 @@ app.post("/add-task", (req, res) => {
     res.redirect("/");
 });
 
+// Delete Task
+app.post("/delete-task/:id", (req, res) => {
+
+    const id = parseInt(req.params.id);
+
+    if (!isNaN(id)) {
+        tasks.splice(id, 1);
+    }
+
+    res.redirect("/");
+});
+
 // Health Check
 app.get("/health", (req, res) => {
-    res.json({
-        status: "OK",
-        message: "DevTask Server is Healthy 🚀"
+    res.status(200).json({
+        status: "UP",
+        service: "DevTask",
+        version: "1.0.0",
+        timestamp: new Date().toISOString()
     });
 });
 
-// Start Server
+// ================= Server =================
+
 app.listen(PORT, () => {
-    console.log(`🚀 Server running at http://localhost:${PORT}`);
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
