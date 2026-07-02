@@ -1,0 +1,27 @@
+{
+  "name": "devtask",
+  "version": "1.0.0",
+  "description": "Industry Style DevOps Task Manager",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "echo \"Tests will be added later\""
+  },
+  "keywords": [
+    "devops",
+    "docker",
+    "express",
+    "nodejs"
+  ],
+  "author": "Aditya Kumar",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^6.0.1",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevTask</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🚀 DevTask</h1>
+
+    <form action="/add-task" method="POST">
+
+        <input
+            type="text"
+            name="task"
+            placeholder="Enter new task"
+            required>
+
+        <button type="submit">
+            Add
+        </button>
+
+    </form>
+
+    <div class="task-list">
+
+        <% if(tasks.length===0){ %>
+
+            <p>No Tasks Yet</p>
+
+        <% } %>
+
+        <% tasks.forEach(task=>{ %>
+
+            <div class="task">
+
+                📌 <%= task %>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+</body>
+</html>
